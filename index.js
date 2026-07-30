@@ -55,6 +55,7 @@ function startApp() {
   initCardTilt();
   initScrollAnimations();
   initNavScrollEffect();
+  initNavClickHandlers();
   initTypingEffect();
   initLiveClock();
   initCommandPalette();
@@ -302,6 +303,26 @@ function initNavScrollEffect() {
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+}
+
+function initNavClickHandlers() {
+  const links = document.querySelectorAll('.top-nav-link, .nav-brand, .mobile-nav-brand');
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const targetId = href.substring(1);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+          if (history.pushState) {
+            history.pushState(null, null, '#' + targetId);
+          }
+        }
+      }
+    });
+  });
 }
 
 /* ═══════════════════════════════════════════════════════════

@@ -53,7 +53,7 @@
 
 /* ── RESET ── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); -webkit-font-smoothing: antialiased; }
 body {
   font-family: var(--font-mono);
   background: var(--bg-0);
@@ -324,7 +324,7 @@ a { color: var(--accent); text-decoration: none; }
 .top-nav {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -523,6 +523,14 @@ a { color: var(--accent); text-decoration: none; }
   align-items: center;
   gap: 5px;
   white-space: nowrap;
+  cursor: pointer;
+}
+
+.top-nav-link *,
+.cmd-trigger *,
+.nav-brand *,
+.mobile-nav-brand * {
+  pointer-events: none;
 }
 
 .top-nav-link:hover {
@@ -708,7 +716,13 @@ a { color: var(--accent); text-decoration: none; }
   gap: 48px;
 }
 
-.section-wrapper { display: flex; flex-direction: column; gap: 16px; }
+.section-wrapper,
+section[id] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+}
 
 /* ═══════════════════════════════════════════════════════════
    SECTION HEADERS

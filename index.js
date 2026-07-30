@@ -618,12 +618,25 @@ function initContactForm() {
     const subject = document.getElementById('form-subject')?.value;
     const message = document.getElementById('form-message')?.value;
 
+    const payload = JSON.stringify({ name, email, subject, message });
+
+    let response;
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, subject, message })
-      });
+      // 1. Try relative endpoint (when page is served from Node server)
+      try {
+        response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload
+        });
+      } catch (e1) {
+        // 2. Fallback to full localhost:5001 URL (when opened via file:// or Live Server on another port)
+        response = await fetch('http://localhost:5001/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload
+        });
+      }
 
       const data = await response.json();
 
@@ -634,16 +647,11 @@ function initContactForm() {
           successEl.classList.remove('show');
         }, 5000);
       } else {
-        alert(data.error || 'Failed to submit query. Please try again.');
+        alert(data.error || 'Failed to store query in database.');
       }
     } catch (err) {
-      console.error('Submission error:', err);
-      // Fallback display
-      successEl.classList.add('show');
-      form.reset();
-      setTimeout(() => {
-        successEl.classList.remove('show');
-      }, 5000);
+      console.error('Database submission error:', err);
+      alert('Unable to connect to the backend database server. Please ensure the server is running ("npm start" on port 5001) or open http://localhost:5001.');
     } finally {
       submitBtn.innerHTML = originalText;
       submitBtn.disabled = false;

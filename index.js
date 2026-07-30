@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
-   AI ENGINEER COMMAND CENTER — Core Engine
+   KISHAN AGARWAL — Core Engine
+   Full Portfolio with all sections
    ═══════════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -49,15 +50,12 @@ function initBootSequence() {
 }
 
 function startApp() {
-  initThemeToggle();
   initParticleSystem();
   initCursorTrail();
-  initRadarChart();
   initCardTilt();
   initScrollAnimations();
   initTypingEffect();
   initLiveClock();
-  initLiveMetrics();
   initCommandPalette();
   initMatrixRain();
   initMobileNav();
@@ -65,12 +63,13 @@ function startApp() {
   initScrollProgress();
   initGlowBorders();
   initCountUp();
-
-  // Main content is visible by default now via CSS
+  initSkillStagger();
+  initBackToTop();
+  initContactForm();
 }
 
 /* ═══════════════════════════════════════════════════════════
-   2. PARTICLE SYSTEM (Neural Network Background)
+   2. PARTICLE SYSTEM
    ═══════════════════════════════════════════════════════════ */
 function initParticleSystem() {
   const canvas = document.getElementById('particle-canvas');
@@ -125,9 +124,7 @@ function initParticleSystem() {
   for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
 
   function getColor() {
-    return document.documentElement.getAttribute('data-theme') === 'light'
-      ? { node: '8, 145, 178', line: '8, 145, 178' }
-      : { node: '0, 229, 255', line: '0, 229, 255' };
+    return { node: '166, 124, 82', line: '166, 124, 82' };
   }
 
   function draw() {
@@ -188,8 +185,7 @@ function initCursorTrail() {
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const c = isLight ? '8, 145, 178' : '0, 229, 255';
+    const c = '166, 124, 82';
 
     for (let i = trails.length - 1; i >= 0; i--) {
       trails[i].life -= 0.04;
@@ -205,116 +201,7 @@ function initCursorTrail() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   4. RADAR CHART (Theme-aware)
-   ═══════════════════════════════════════════════════════════ */
-function initRadarChart() {
-  const c = document.getElementById('radarChart');
-  if (!c) return;
-  const ctx = c.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const displayWidth = c.offsetWidth || 280;
-  const displayHeight = c.offsetHeight || 220;
-  c.width = displayWidth * dpr;
-  c.height = displayHeight * dpr;
-  ctx.scale(dpr, dpr);
-
-  const labels = ['C++', 'JAVA', 'PYTHON', 'JS', 'REACT', 'NODE'];
-  const data = [0.7, 0.8, 0.85, 0.9, 0.8, 0.75];
-  const sides = labels.length;
-  const centerX = displayWidth / 2;
-  const centerY = displayHeight / 2 - 5;
-  const radius = Math.min(centerX, centerY) - 30;
-
-  function getPoint(cx, cy, r, angle) {
-    return { x: cx + r * Math.cos(angle - Math.PI / 2), y: cy + r * Math.sin(angle - Math.PI / 2) };
-  }
-
-  function getColors() {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    return {
-      grid: isLight ? 'rgba(8,145,178,0.1)' : 'rgba(0,229,255,0.06)',
-      gridStrong: isLight ? 'rgba(8,145,178,0.2)' : 'rgba(0,229,255,0.12)',
-      axis: isLight ? 'rgba(8,145,178,0.08)' : 'rgba(0,229,255,0.05)',
-      fill: isLight ? 'rgba(8,145,178,0.12)' : 'rgba(0,229,255,0.1)',
-      stroke: isLight ? 'rgba(8,145,178,0.7)' : 'rgba(0,229,255,0.5)',
-      dot: isLight ? '#0891b2' : '#00e5ff',
-      dotBg: isLight ? '#ffffff' : '#0a0f18',
-      label: isLight ? '#6b7280' : '#4a5a6e',
-    };
-  }
-
-  function draw(progress) {
-    ctx.clearRect(0, 0, displayWidth, displayHeight);
-    const colors = getColors();
-    const angleStep = (2 * Math.PI) / sides;
-
-    // Grid
-    for (let l = 1; l <= 4; l++) {
-      const lr = (radius / 4) * l;
-      ctx.beginPath();
-      for (let i = 0; i <= sides; i++) {
-        const pt = getPoint(centerX, centerY, lr, i * angleStep);
-        i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = l === 4 ? colors.gridStrong : colors.grid;
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
-    }
-
-    // Axes
-    for (let i = 0; i < sides; i++) {
-      const pt = getPoint(centerX, centerY, radius, i * angleStep);
-      ctx.beginPath(); ctx.moveTo(centerX, centerY); ctx.lineTo(pt.x, pt.y);
-      ctx.strokeStyle = colors.axis; ctx.lineWidth = 0.5; ctx.stroke();
-    }
-
-    // Data polygon
-    ctx.beginPath();
-    for (let i = 0; i <= sides; i++) {
-      const idx = i % sides;
-      const pt = getPoint(centerX, centerY, radius * data[idx] * progress, idx * angleStep);
-      i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y);
-    }
-    ctx.closePath();
-    ctx.fillStyle = colors.fill;
-    ctx.fill();
-    ctx.strokeStyle = colors.stroke;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Dots
-    for (let i = 0; i < sides; i++) {
-      const pt = getPoint(centerX, centerY, radius * data[i] * progress, i * angleStep);
-      ctx.beginPath(); ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2);
-      ctx.fillStyle = colors.dot; ctx.fill();
-      ctx.strokeStyle = colors.dotBg; ctx.lineWidth = 1.5; ctx.stroke();
-    }
-
-    // Labels
-    ctx.font = '9px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = colors.label;
-    for (let i = 0; i < sides; i++) {
-      const pt = getPoint(centerX, centerY, radius + 16, i * angleStep);
-      ctx.fillText(labels[i], pt.x, pt.y);
-    }
-  }
-
-  // Animate in
-  let startTime = null;
-  function animate(ts) {
-    if (!startTime) startTime = ts;
-    const prog = Math.min((ts - startTime) / 1000, 1);
-    const eased = 1 - Math.pow(1 - prog, 3);
-    draw(eased);
-    if (prog < 1) requestAnimationFrame(animate);
-  }
-  requestAnimationFrame(animate);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   5. CARD TILT EFFECT (3D Perspective)
+   4. CARD TILT EFFECT (3D Perspective)
    ═══════════════════════════════════════════════════════════ */
 function initCardTilt() {
   if (window.innerWidth < 768) return;
@@ -341,14 +228,14 @@ function initCardTilt() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   6. SCROLL ANIMATIONS
+   5. SCROLL ANIMATIONS
    ═══════════════════════════════════════════════════════════ */
 function initScrollAnimations() {
-  const sections = document.querySelectorAll('.card, .section-block, .certs-row');
+  const sections = document.querySelectorAll('.card, .section-wrapper');
 
   sections.forEach((el, i) => {
     el.classList.add('reveal');
-    el.style.transitionDelay = (i * 0.08) + 's';
+    el.style.transitionDelay = (i * 0.05) + 's';
   });
 
   // Observe for scroll-triggered reveals
@@ -359,17 +246,17 @@ function initScrollAnimations() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.01, rootMargin: '100px' });
+  }, { threshold: 0.01, rootMargin: '80px' });
 
   // Small delay to let browser paint the reveal class first
   setTimeout(() => {
     sections.forEach(el => observer.observe(el));
   }, 50);
 
-  // FALLBACK: if IntersectionObserver hasn't triggered after 1.5s, force show everything
+  // FALLBACK: if IntersectionObserver hasn't triggered after 2s, force show everything
   setTimeout(() => {
     sections.forEach(el => el.classList.add('visible'));
-  }, 1500);
+  }, 2000);
 
   // Update nav section label on scroll
   const labelEl = document.getElementById('nav-section-label');
@@ -387,12 +274,17 @@ function initScrollAnimations() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   7. TYPING EFFECT
+   6. TYPING EFFECT
    ═══════════════════════════════════════════════════════════ */
 function initTypingEffect() {
   const roleEl = document.getElementById('hero-role');
   if (!roleEl) return;
-  const phrases = ['SOFTWARE ENGINEER', 'PROBLEM SOLVER', 'FULL-STACK BUILDER', 'AI ENTHUSIAST'];
+  const phrases = [
+    'FULL STACK DEVELOPER',
+    'MACHINE LEARNING ENTHUSIAST',
+    'COMPETITIVE PROGRAMMER',
+    'AI BUILDER'
+  ];
   let phraseIdx = 0, charIdx = 0, isDeleting = false;
 
   function type() {
@@ -410,89 +302,38 @@ function initTypingEffect() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   8. LIVE CLOCK
+   7. LIVE CLOCK (IST & Local Time)
    ═══════════════════════════════════════════════════════════ */
 function initLiveClock() {
   const navClock = document.getElementById('nav-clock');
   const localTime = document.getElementById('hero-local-time');
-  const utcTime = document.getElementById('hero-utc-time');
+  const istTime = document.getElementById('hero-ist-time') || document.getElementById('hero-utc-time');
 
   function update() {
     const now = new Date();
-    const fmt = (d, utc) => {
-      const hours = utc ? d.getUTCHours() : d.getHours();
-      const mins = utc ? d.getUTCMinutes() : d.getMinutes();
-      const secs = utc ? d.getUTCSeconds() : d.getSeconds();
+    const istString = now.toLocaleTimeString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    });
+    const fmtLocal = (d) => {
+      const hours = d.getHours();
+      const mins = d.getMinutes();
+      const secs = d.getSeconds();
       return [hours, mins, secs].map(n => String(n).padStart(2, '0')).join(':');
     };
-    if (navClock) navClock.textContent = fmt(now, true) + ' UTC';
-    if (localTime) localTime.textContent = 'LOCAL: ' + fmt(now, false);
-    if (utcTime) utcTime.textContent = 'UTC: ' + fmt(now, true);
+    if (navClock) navClock.textContent = istString + ' IST';
+    if (localTime) localTime.textContent = 'LOCAL: ' + fmtLocal(now);
+    if (istTime) istTime.textContent = 'IST: ' + istString;
   }
   update();
   setInterval(update, 1000);
 }
 
 /* ═══════════════════════════════════════════════════════════
-   9. LIVE SYSTEM METRICS
-   ═══════════════════════════════════════════════════════════ */
-function initLiveMetrics() {
-  const cpuBar = document.getElementById('cpu-bar');
-  const cpuVal = document.getElementById('cpu-val');
-  const memBar = document.getElementById('mem-bar');
-  const memVal = document.getElementById('mem-val');
-  const gpuBar = document.getElementById('gpu-bar');
-  const gpuVal = document.getElementById('gpu-val');
-  const logEl = document.getElementById('inference-log');
-
-  function fluctuate(current, min, max) {
-    let next = current + (Math.random() - 0.5) * 8;
-    return Math.max(min, Math.min(max, Math.round(next)));
-  }
-
-  let cpu = 42, mem = 67, gpu = 85;
-
-  function updateBars() {
-    cpu = fluctuate(cpu, 20, 60);
-    mem = fluctuate(mem, 50, 80);
-    gpu = fluctuate(gpu, 70, 98);
-    if (cpuBar) { cpuBar.style.width = cpu + '%'; cpuVal.textContent = cpu + '%'; }
-    if (memBar) { memBar.style.width = mem + '%'; memVal.textContent = mem + '%'; }
-    if (gpuBar) { gpuBar.style.width = gpu + '%'; gpuVal.textContent = gpu + '%'; }
-  }
-
-  const logMessages = [
-    'inference.forward() → {t}ms',
-    'model.checkpoint() saved',
-    'batch_norm.sync ✓',
-    'gradient.backward() complete',
-    'loss: 0.00{t} | acc: 99.{t}%',
-    'optimizer.step() lr=3e-5',
-    'data.prefetch() 512 batches',
-    'attn_weights.compute() → {t}ms',
-    'embedding.lookup() dim=768',
-    'scheduler.warmup() step {t}',
-  ];
-
-  function addLog() {
-    if (!logEl) return;
-    const now = new Date();
-    const ts = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
-    const msg = logMessages[Math.floor(Math.random() * logMessages.length)].replace(/\{t\}/g, () => Math.floor(Math.random() * 200 + 20));
-    const line = document.createElement('div');
-    line.className = 'log-line';
-    line.textContent = `[${ts}] ${msg}`;
-    logEl.appendChild(line);
-    if (logEl.children.length > 15) logEl.removeChild(logEl.firstChild);
-    logEl.scrollTop = logEl.scrollHeight;
-  }
-
-  setInterval(updateBars, 2000);
-  setInterval(addLog, 3000);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   10. COMMAND PALETTE (Ctrl+K / Cmd+K)
+   8. COMMAND PALETTE (Ctrl+K / Cmd+K)
    ═══════════════════════════════════════════════════════════ */
 function initCommandPalette() {
   const overlay = document.getElementById('cmd-overlay');
@@ -563,15 +404,12 @@ function initCommandPalette() {
     if (action === 'section') {
       const target = document.getElementById(item.dataset.target);
       if (target) target.scrollIntoView({ behavior: 'smooth' });
-    } else if (action === 'theme') {
-      toggleTheme();
     } else if (action === 'link') {
       window.open(item.dataset.url, '_blank');
     } else if (action === 'matrix') {
       toggleMatrix();
     } else if (action === 'resume') {
-      // placeholder
-      alert('Resume download coming soon!');
+      window.open('https://drive.google.com/file/d/1oMLDU-IND8wNVXu1FHixdqTGRqMQGctW/view?usp=sharing', '_blank');
     }
   }
 
@@ -583,7 +421,7 @@ function initCommandPalette() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   11. MATRIX RAIN EASTER EGG
+   9. MATRIX RAIN EASTER EGG
    ═══════════════════════════════════════════════════════════ */
 let matrixActive = false;
 let matrixAnimId = null;
@@ -605,7 +443,7 @@ function toggleMatrix() {
     function drawMatrix() {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#00e5ff';
+      ctx.fillStyle = '#a67c52';
       ctx.font = '12px monospace';
 
       for (let i = 0; i < drops.length; i++) {
@@ -626,30 +464,7 @@ function toggleMatrix() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   12. THEME TOGGLE
-   ═══════════════════════════════════════════════════════════ */
-let currentTheme = 'dark';
-
-function initThemeToggle() {
-  const saved = localStorage.getItem('portfolio-theme');
-  if (saved) {
-    currentTheme = saved;
-    document.documentElement.setAttribute('data-theme', saved);
-  }
-
-  document.getElementById('desktop-theme-toggle')?.addEventListener('click', toggleTheme);
-  document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
-}
-
-function toggleTheme() {
-  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', currentTheme);
-  localStorage.setItem('portfolio-theme', currentTheme);
-  initRadarChart(); // Re-render with new colors
-}
-
-/* ═══════════════════════════════════════════════════════════
-   13. MOBILE NAV
+   10. MOBILE NAV
    ═══════════════════════════════════════════════════════════ */
 function initMobileNav() {
   const btns = document.querySelectorAll('.mobile-bottom-btn');
@@ -664,7 +479,7 @@ function initMobileNav() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   14. MAGNETIC BUTTONS
+   11. MAGNETIC BUTTONS
    ═══════════════════════════════════════════════════════════ */
 function initMagneticButtons() {
   if (window.innerWidth < 768) return;
@@ -682,7 +497,7 @@ function initMagneticButtons() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   15. SCROLL PROGRESS BAR
+   12. SCROLL PROGRESS BAR
    ═══════════════════════════════════════════════════════════ */
 function initScrollProgress() {
   const bar = document.getElementById('scroll-progress-bar');
@@ -696,7 +511,7 @@ function initScrollProgress() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   16. ANIMATED GLOW BORDERS (Conic Gradient Rotation)
+   13. ANIMATED GLOW BORDERS
    ═══════════════════════════════════════════════════════════ */
 function initGlowBorders() {
   let angle = 0;
@@ -711,7 +526,7 @@ function initGlowBorders() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   17. COUNT-UP ANIMATION
+   14. COUNT-UP ANIMATION
    ═══════════════════════════════════════════════════════════ */
 function initCountUp() {
   const values = document.querySelectorAll('[data-count]');
@@ -720,16 +535,95 @@ function initCountUp() {
       if (entry.isIntersecting) {
         const el = entry.target;
         const target = parseInt(el.dataset.count);
+        if (isNaN(target)) return;
         let current = 0;
-        const step = Math.ceil(target / 40);
+        const duration = 1500;
+        const steps = 50;
+        const stepTime = duration / steps;
+        const stepValue = target / steps;
         const interval = setInterval(() => {
-          current += step;
-          if (current >= target) { current = target; clearInterval(interval); }
-          el.textContent = current;
-        }, 30);
+          current += stepValue;
+          if (current >= target) {
+            current = target;
+            clearInterval(interval);
+          }
+          el.textContent = Math.round(current);
+        }, stepTime);
         observer.unobserve(el);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.3 });
   values.forEach(el => observer.observe(el));
 }
+
+/* ═══════════════════════════════════════════════════════════
+   15. SKILL CARD STAGGER ANIMATION
+   ═══════════════════════════════════════════════════════════ */
+function initSkillStagger() {
+  const cards = document.querySelectorAll('.skill-stagger');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        cards.forEach((card, i) => {
+          setTimeout(() => {
+            card.classList.add('visible');
+          }, i * 100);
+        });
+        cards.forEach(c => observer.unobserve(c));
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach(card => observer.observe(card));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   16. BACK TO TOP BUTTON
+   ═══════════════════════════════════════════════════════════ */
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  }, { passive: true });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   17. CONTACT FORM HANDLER
+   ═══════════════════════════════════════════════════════════ */
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const successEl = document.getElementById('form-success');
+  if (!form) return;
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const submitBtn = document.getElementById('form-submit-btn');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span style="animation: pulse-dot 1s infinite;">TRANSMITTING...</span>';
+    submitBtn.disabled = true;
+
+    setTimeout(() => {
+      successEl.classList.add('show');
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = false;
+      form.reset();
+
+      setTimeout(() => {
+        successEl.classList.remove('show');
+      }, 5000);
+    }, 1200);
+  });
+}
+
+function initMatrixRain() {}

@@ -1,15 +1,62 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kishan Agarwal | AI Engineer Command Center</title>
-  <meta name="description" content="Kishan Agarwal — Software Engineer, Problem Solver, Builder. An immersive AI Command Center portfolio.">
+  <title>Kishan Agarwal | Full Stack Developer</title>
+  <meta name="description"
+    content="Portfolio of Kishan Agarwal showcasing Full Stack Development, Machine Learning, Competitive Programming, and Projects.">
+  <meta name="keywords"
+    content="Kishan Agarwal, Full Stack Developer, Machine Learning, VIT Vellore, Portfolio, React, Node.js, Python">
+  <meta name="author" content="Kishan Agarwal">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Kishan Agarwal | Full Stack Developer">
+  <meta property="og:description"
+    content="Portfolio of Kishan Agarwal showcasing Full Stack Development, Machine Learning, Competitive Programming, and Projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kishanagarwal.dev">
+  <meta property="og:image" content="https://kishanagarwal.dev/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kishan Agarwal | Full Stack Developer">
+  <meta name="twitter:description"
+    content="Portfolio of Kishan Agarwal showcasing Full Stack Development, Machine Learning, Competitive Programming, and Projects.">
+
+  <!-- Favicon (SVG emoji-based) -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kishan Agarwal",
+    "url": "https://kishanagarwal.dev",
+    "jobTitle": "Full Stack Developer",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Vellore Institute of Technology"
+    },
+    "knowsAbout": ["Full Stack Development", "Machine Learning", "Competitive Programming", "React", "Node.js", "Python"],
+    "sameAs": [
+      "https://github.com/KISHAN1506",
+      "https://www.linkedin.com/in/kishan-agarwal15/"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="index.css">
 </head>
+
 <body>
 
   <!-- ═══════════════════ BOOT LOADER ═══════════════════ -->
@@ -17,9 +64,11 @@
     <div class="boot-content">
       <div class="boot-logo">
         <svg class="boot-hex" width="60" height="60" viewBox="0 0 60 60">
-          <polygon points="30,2 56,16 56,44 30,58 4,44 4,16" fill="none" stroke="var(--cyan)" stroke-width="1.5" class="hex-spin"/>
-          <polygon points="30,10 48,20 48,40 30,50 12,40 12,20" fill="none" stroke="var(--cyan)" stroke-width="0.8" opacity="0.4" class="hex-spin-reverse"/>
-          <circle cx="30" cy="30" r="4" fill="var(--cyan)" class="core-pulse"/>
+          <polygon points="30,2 56,16 56,44 30,58 4,44 4,16" fill="none" stroke="var(--accent)" stroke-width="1.5"
+            class="hex-spin" />
+          <polygon points="30,10 48,20 48,40 30,50 12,40 12,20" fill="none" stroke="var(--accent)" stroke-width="0.8"
+            opacity="0.4" class="hex-spin-reverse" />
+          <circle cx="30" cy="30" r="4" fill="var(--accent)" class="core-pulse" />
         </svg>
       </div>
       <div class="boot-terminal" id="boot-terminal">
@@ -53,22 +102,38 @@
     <div class="cmd-palette" id="cmd-palette">
       <div class="cmd-header">
         <span class="cmd-prompt">~/kishan $</span>
-        <input type="text" class="cmd-input" id="cmd-input" placeholder="Type a command..." autocomplete="off" spellcheck="false">
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Type a command..." autocomplete="off"
+          spellcheck="false">
         <kbd class="cmd-kbd">ESC</kbd>
       </div>
       <div class="cmd-results" id="cmd-results">
         <div class="cmd-group-label">NAVIGATION</div>
-        <button class="cmd-item active" data-action="section" data-target="hero-section"><span class="cmd-icon">→</span> Go to Profile<kbd>⏎</kbd></button>
-        <button class="cmd-item" data-action="section" data-target="projects-section"><span class="cmd-icon">→</span> Go to Projects<kbd>⏎</kbd></button>
-        <button class="cmd-item" data-action="section" data-target="modules-section"><span class="cmd-icon">→</span> Go to Skills<kbd>⏎</kbd></button>
-        <button class="cmd-item" data-action="section" data-target="timeline-section"><span class="cmd-icon">→</span> Go to Timeline<kbd>⏎</kbd></button>
+        <button class="cmd-item active" data-action="section" data-target="hero-section"><span class="cmd-icon">→</span>
+          Go to Profile<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="section" data-target="about-section"><span class="cmd-icon">→</span> Go to
+          About<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="section" data-target="education-section"><span class="cmd-icon">→</span>
+          Go to Education<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="section" data-target="experience-section"><span class="cmd-icon">→</span>
+          Go to Experience<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="section" data-target="projects-section"><span class="cmd-icon">→</span> Go
+          to Projects<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="section" data-target="skills-section"><span class="cmd-icon">→</span> Go
+          to Skills<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="section" data-target="achievements-section"><span
+            class="cmd-icon">→</span> Go to Achievements<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="section" data-target="contact-section"><span class="cmd-icon">→</span> Go
+          to Contact<kbd>⏎</kbd></button>
         <div class="cmd-group-label">ACTIONS</div>
-        <button class="cmd-item" data-action="theme"><span class="cmd-icon">◐</span> Toggle Theme<kbd>⏎</kbd></button>
-        <button class="cmd-item" data-action="link" data-url="https://github.com/kishanagarwal"><span class="cmd-icon">⟠</span> Open GitHub<kbd>⏎</kbd></button>
-        <button class="cmd-item" data-action="link" data-url="https://linkedin.com/in/kishanagarwal"><span class="cmd-icon">◉</span> Open LinkedIn<kbd>⏎</kbd></button>
-        <button class="cmd-item" data-action="resume"><span class="cmd-icon">↓</span> Download Resume<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="link" data-url="https://github.com/KISHAN1506"><span
+            class="cmd-icon">⟠</span> Open GitHub<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="link" data-url="https://www.linkedin.com/in/kishan-agarwal15/"><span
+            class="cmd-icon">◉</span> Open LinkedIn<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="resume"><span class="cmd-icon">↓</span> Download
+          Resume<kbd>⏎</kbd></button>
         <div class="cmd-group-label">EASTER EGGS</div>
-        <button class="cmd-item" data-action="matrix"><span class="cmd-icon">▦</span> Matrix Rain Mode<kbd>⏎</kbd></button>
+        <button class="cmd-item" data-action="matrix"><span class="cmd-icon">▦</span> Matrix Rain
+          Mode<kbd>⏎</kbd></button>
       </div>
       <div class="cmd-footer">
         <span><kbd>↑↓</kbd> navigate</span>
@@ -84,19 +149,14 @@
   <!-- ═══════════════════ TOP NAV BAR ═══════════════════ -->
   <nav id="top-nav" class="top-nav">
     <div class="nav-left">
-      <span class="nav-name">KISHAN<span class="nav-name-dot">.</span>SYS</span>
+      <a href="#hero-section" class="nav-name">KISHAN<span class="nav-name-dot">.</span>DEV</a>
       <span class="nav-status"><span class="status-dot"></span>OPERATIONAL</span>
-      <span class="nav-loc">LOC: SURAT_IN</span>
     </div>
     <div class="nav-center">
       <span class="nav-section-label" id="nav-section-label">PROFILE</span>
     </div>
     <div class="nav-right">
-      <span class="nav-clock" id="nav-clock">00:00:00 UTC</span>
-      <button class="theme-toggle-btn" id="desktop-theme-toggle" aria-label="Toggle theme">
-        <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
+      <span class="nav-clock" id="nav-clock">00:00:00 IST</span>
       <button class="cmd-trigger" id="cmd-trigger" aria-label="Command palette">
         <kbd>⌘K</kbd>
       </button>
@@ -106,26 +166,24 @@
 
   <!-- ═══════════════════ MOBILE TOP NAV ═══════════════════ -->
   <nav id="mobile-top-nav" class="mobile-top-nav">
-    <span class="mobile-nav-name">KISHAN<span class="nav-name-dot">.</span>SYS</span>
+    <a href="#hero-section" class="mobile-nav-name">KISHAN<span class="nav-name-dot">.</span>DEV</a>
     <div class="mobile-nav-icons">
       <button class="mobile-icon-btn" id="mobile-cmd-trigger" aria-label="Commands">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
       </button>
-      <button class="mobile-icon-btn" id="theme-toggle" aria-label="Theme">
-        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
+
     </div>
   </nav>
 
   <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
-  <main id="main-content" class="main-layout reveal-target">
+  <main id="main-content" class="main-content">
 
-    <!-- ▸▸▸ LEFT COLUMN ▸▸▸ -->
-    <div class="col-left">
-
-      <!-- HERO / PROFILE -->
-      <section id="hero-section" class="card card-hero" data-section-label="PROFILE">
+    <!-- ▸▸▸ HERO SECTION ▸▸▸ -->
+    <section id="hero-section" class="section-wrapper hero-wrapper" data-section-label="PROFILE">
+      <div class="card card-hero">
         <div class="card-header">
           <div class="card-header-left">
             <span class="scanline-bar"></span>
@@ -143,6 +201,7 @@
             <p class="hero-tag" id="hero-tag">// IDENT_VERIFIED</p>
             <h1 class="hero-name" id="hero-name">KISHAN AGARWAL</h1>
             <div class="hero-scan-line" id="hero-scan-line"></div>
+            <p class="hero-subtitle">B.Tech Computer Science Engineering Student at VIT Vellore</p>
             <p class="hero-role" id="hero-role"></p>
           </div>
 
@@ -150,330 +209,869 @@
             <div class="stat-card">
               <span class="stat-label">INSTITUTION</span>
               <span class="stat-value">VIT VELLORE</span>
-              <div class="stat-bar"><div class="stat-bar-fill" style="width:95%"></div></div>
+              <div class="stat-bar">
+                <div class="stat-bar-fill" style="width:95%"></div>
+              </div>
             </div>
             <div class="stat-card">
               <span class="stat-label">CORE_GPA</span>
-              <span class="stat-value stat-accent">9.16 / 10.0</span>
-              <div class="stat-bar"><div class="stat-bar-fill" style="width:92%"></div></div>
+              <span class="stat-value stat-accent">9.21 / 10.0</span>
+              <div class="stat-bar">
+                <div class="stat-bar-fill" style="width:92%"></div>
+              </div>
             </div>
             <div class="stat-card">
               <span class="stat-label">GLOBAL_RANK</span>
               <span class="stat-value">TOP 21 // INNOHACK</span>
-              <div class="stat-bar"><div class="stat-bar-fill" style="width:99%"></div></div>
+              <div class="stat-bar">
+                <div class="stat-bar-fill" style="width:99%"></div>
+              </div>
             </div>
             <div class="stat-card">
-              <span class="stat-label">SYS_UPTIME</span>
-              <span class="stat-value stat-accent" id="uptime-counter">99.98%</span>
-              <div class="stat-bar"><div class="stat-bar-fill stat-bar-pulse" style="width:100%"></div></div>
+              <span class="stat-label">LOCATION</span>
+              <span class="stat-value">VELLORE, TN, IN</span>
+              <div class="stat-bar">
+                <div class="stat-bar-fill stat-bar-pulse" style="width:100%"></div>
+              </div>
             </div>
+          </div>
+
+          <!-- Hero Buttons -->
+          <div class="hero-buttons">
+            <a href="https://drive.google.com/file/d/1oMLDU-IND8wNVXu1FHixdqTGRqMQGctW/view?usp=sharing" target="_blank" rel="noopener"
+              class="hero-btn hero-btn-primary magnetic-btn" id="btn-resume">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+              VIEW RESUME
+            </a>
+            <a href="#projects-section" class="hero-btn hero-btn-secondary magnetic-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+              VIEW PROJECTS
+            </a>
+            <a href="#contact-section" class="hero-btn hero-btn-secondary magnetic-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              CONTACT ME
+            </a>
+          </div>
+
+          <!-- Social Icons -->
+          <div class="hero-socials">
+            <a href="https://github.com/KISHAN1506" target="_blank" rel="noopener" class="social-icon magnetic-btn"
+              aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/kishan-agarwal15/" target="_blank" rel="noopener"
+              class="social-icon magnetic-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="mailto:ag.kishan02@gmail.com" class="social-icon magnetic-btn" aria-label="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </a>
           </div>
 
           <div class="hero-meta-row">
             <span class="hero-meta"><span class="meta-dot live"></span>SESSION: ACTIVE</span>
             <span class="hero-meta" id="hero-local-time">LOCAL: --:--:--</span>
-            <span class="hero-meta" id="hero-utc-time">UTC: --:--:--</span>
+            <span class="hero-meta" id="hero-ist-time">IST: --:--:--</span>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- MISSION DEPLOYMENT LOGS -->
-      <section id="projects-section" class="section-block" data-section-label="MISSIONS">
-        <div class="section-header">
-          <span class="section-icon">⚙</span>
-          <span class="section-title">MISSION_DEPLOYMENT_LOGS</span>
-          <span class="section-count">02_PRIMARY</span>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1: Wanderlust -->
-          <div class="card card-project" id="project-wanderlust" data-tilt>
-            <div class="card-glow-border"></div>
-            <div class="card-shine"></div>
-            <div class="project-header">
-              <div class="project-status-row">
-                <span class="project-stack-label">MERN_STACK_STK</span>
-                <span class="project-status live"><span class="status-dot"></span>DEPLOYED</span>
-              </div>
-              <h2 class="project-title">WANDERLUST</h2>
-              <p class="project-desc">Full-stack Airbnb clone with modular MVC architecture. Features secure authentication, Cloudinary image integration, and scalable RESTful APIs.</p>
-              <div class="project-tags">
-                <span class="tag">MONGODB</span>
-                <span class="tag">EXPRESS.JS</span>
-                <span class="tag">NODE.JS</span>
-                <span class="tag">EJS</span>
-              </div>
-            </div>
-            <div class="project-telemetry">
-              <div class="telemetry-metric">
-                <span class="telemetry-label">LATENCY</span>
-                <span class="telemetry-value" data-count="45">0</span><span class="telemetry-unit">ms</span>
-              </div>
-              <div class="telemetry-metric">
-                <span class="telemetry-label">COVERAGE</span>
-                <span class="telemetry-value" data-count="94">0</span><span class="telemetry-unit">%</span>
-              </div>
-              <div class="telemetry-metric">
-                <span class="telemetry-label">UPTIME</span>
-                <span class="telemetry-value" data-count="99">0</span><span class="telemetry-unit">%</span>
-              </div>
-              <a href="#" class="project-launch-btn magnetic-btn" aria-label="Launch Wanderlust">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                LAUNCH
-              </a>
-            </div>
-          </div>
-
-          <!-- Project 2: LearnPath -->
-          <div class="card card-project" id="project-learnpath" data-tilt>
-            <div class="card-glow-border"></div>
-            <div class="card-shine"></div>
-            <div class="project-header">
-              <div class="project-status-row">
-                <span class="project-stack-label">AI_FASTAPI_STK</span>
-                <span class="project-status live"><span class="status-dot"></span>ACTIVE</span>
-              </div>
-              <h2 class="project-title">LEARNPATH</h2>
-              <p class="project-desc">AI-powered DSA platform with knowledge gap dashboards and an integrated AI doubt chatbot. Deterministic study roadmap generation.</p>
-              <div class="project-tags">
-                <span class="tag">REACT</span>
-                <span class="tag">FASTAPI</span>
-                <span class="tag">PYTHON</span>
-                <span class="tag">GEMINI</span>
-              </div>
-            </div>
-            <div class="project-telemetry">
-              <div class="telemetry-metric">
-                <span class="telemetry-label">INFERENCE</span>
-                <span class="telemetry-value" data-count="120">0</span><span class="telemetry-unit">ms</span>
-              </div>
-              <div class="telemetry-metric">
-                <span class="telemetry-label">ACCURACY</span>
-                <span class="telemetry-value" data-count="98">0</span><span class="telemetry-unit">%</span>
-              </div>
-              <div class="telemetry-metric">
-                <span class="telemetry-label">MODELS</span>
-                <span class="telemetry-value" data-count="3">0</span><span class="telemetry-unit">act</span>
-              </div>
-              <a href="#" class="project-launch-btn magnetic-btn" aria-label="Launch LearnPath">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                LAUNCH
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- ▸▸▸ RIGHT COLUMN ▸▸▸ -->
-    <div class="col-right">
-
-      <!-- NEURAL CORE TELEMETRY -->
-      <section id="telemetry-section" class="card card-telemetry" data-section-label="TELEMETRY">
-        <div class="card-header">
-          <div class="card-header-left">
-            <span class="scanline-bar"></span>
-            <span class="card-header-text">✦ NEURAL_CORE TELEMETRY</span>
-          </div>
-          <span class="card-header-badge live">LIVE_SYNC</span>
-        </div>
+    <!-- ▸▸▸ ABOUT ME ▸▸▸ -->
+    <section id="about-section" class="section-wrapper" data-section-label="ABOUT">
+      <div class="section-header-row">
+        <span class="section-icon">⟐</span>
+        <h2 class="section-heading">ABOUT_ME</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="card card-about">
         <div class="card-glow-border"></div>
-        <div class="card-body telemetry-body">
-          <canvas id="radarChart" width="280" height="220"></canvas>
-          <div class="telemetry-readout">
-            <span class="readout">THROUGHPUT: <em>14.2GB/S</em></span>
-            <span class="readout">LOSS: <em>0.0042</em></span>
-          </div>
+        <div class="card-body about-body">
+          <p class="about-text">B.Tech Computer Science student at <span class="text-accent">VIT Vellore</span>
+            passionate about building scalable full-stack applications and AI-powered solutions.</p>
+          <p class="about-text">Experienced with <span class="text-accent">React, Node.js, Express.js, MongoDB, Python,
+              FastAPI,</span> and <span class="text-accent">Machine Learning</span>.</p>
+          <p class="about-text">Built production-ready web applications, participated in multiple hackathons, and
+            continuously improve through competitive programming.</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- SYSTEM MODULES -->
-      <section id="modules-section" class="card card-modules" data-section-label="SKILLS">
-        <div class="card-header">
-          <div class="card-header-left">
-            <span class="scanline-bar"></span>
-            <span class="card-header-text">⚙ SYSTEM_MODULES</span>
+    <!-- ▸▸▸ EDUCATION ▸▸▸ -->
+    <section id="education-section" class="section-wrapper" data-section-label="EDUCATION">
+      <div class="section-header-row">
+        <span class="section-icon">◈</span>
+        <h2 class="section-heading">EDUCATION</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="edu-grid">
+        <div class="card card-edu">
+          <div class="card-glow-border"></div>
+          <div class="card-body">
+            <div class="edu-top-row">
+              <span class="edu-badge active"><span class="status-dot"></span>CURRENT</span>
+              <span class="edu-date">JUL 2024 — JUL 2028</span>
+            </div>
+            <h3 class="edu-institution">Vellore Institute of Technology (VIT)</h3>
+            <p class="edu-degree">Bachelor of Technology — Computer Science Engineering</p>
+            <div class="edu-metric">
+              <span class="edu-metric-label">CGPA</span>
+              <span class="edu-metric-value">9.21 / 10</span>
+              <div class="stat-bar">
+                <div class="stat-bar-fill" style="width:92%"></div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="card-glow-border"></div>
-        <div class="card-body modules-body">
-          <div class="module-group">
-            <div class="module-group-header">
-              <span class="module-group-title">CORE_LANGS</span>
-              <span class="module-status green">● STABLE</span>
+        <div class="card card-edu">
+          <div class="card-glow-border"></div>
+          <div class="card-body">
+            <div class="edu-top-row">
+              <span class="edu-badge completed">COMPLETED</span>
+              <span class="edu-date">MAY 2024</span>
             </div>
-            <div class="module-tags">
+            <h3 class="edu-institution">S D Jain Modern School</h3>
+            <p class="edu-degree">CBSE Class XII</p>
+            <div class="edu-metric">
+              <span class="edu-metric-label">PERCENTAGE</span>
+              <span class="edu-metric-value">92.2%</span>
+              <div class="stat-bar">
+                <div class="stat-bar-fill" style="width:92%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸▸▸ EXPERIENCE ▸▸▸ -->
+    <section id="experience-section" class="section-wrapper" data-section-label="EXPERIENCE">
+      <div class="section-header-row">
+        <span class="section-icon">⚙</span>
+        <h2 class="section-heading">EXPERIENCE</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="experience-timeline">
+        <!-- Experience 1 -->
+        <div class="card card-experience">
+          <div class="card-glow-border"></div>
+          <div class="exp-indicator active"></div>
+          <div class="card-body">
+            <div class="exp-top-row">
+              <span class="exp-badge active"><span class="status-dot"></span>ACTIVE</span>
+              <span class="exp-date">MAY 2026 — PRESENT</span>
+            </div>
+            <h3 class="exp-role">Full Stack Developer Intern</h3>
+            <p class="exp-company">Shree Jagdamba Creation</p>
+            <ul class="exp-responsibilities">
+              <li>Enhanced production website UI and UX</li>
+              <li>Fixed bugs across multiple modules</li>
+              <li>Built features using Node.js, Express.js, and MongoDB</li>
+              <li>Improved responsive design</li>
+              <li>Maintained and deployed website on Hostinger</li>
+              <li>Collaborated directly with business owner</li>
+              <li>Managed project using Git</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Experience 2 -->
+        <div class="card card-experience">
+          <div class="card-glow-border"></div>
+          <div class="exp-indicator"></div>
+          <div class="card-body">
+            <div class="exp-top-row">
+              <span class="exp-badge completed">COMPLETED</span>
+              <span class="exp-date">APR 2025 — FEB 2026</span>
+            </div>
+            <h3 class="exp-role">IEEE Junior Core Committee Member</h3>
+            <p class="exp-company">IEEE VIT Student Chapter</p>
+            <ul class="exp-responsibilities">
+              <li>Coordinated 5+ technical workshops</li>
+              <li>Worked with an 8-member organizing committee</li>
+              <li>Increased member engagement by 25%</li>
+              <li>Helped conduct events for over 500 students</li>
+              <li>Delivered keynote session during "Hack the Hackathon"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸▸▸ FEATURED PROJECTS ▸▸▸ -->
+    <section id="projects-section" class="section-wrapper" data-section-label="PROJECTS">
+      <div class="section-header-row">
+        <span class="section-icon">◉</span>
+        <h2 class="section-heading">FEATURED_PROJECTS</h2>
+        <span class="section-line"></span>
+        <span class="section-count">02_PRIMARY</span>
+      </div>
+      <div class="projects-grid">
+        <!-- StayVia -->
+        <div class="card card-project" id="project-stayvia" data-tilt>
+          <div class="card-glow-border"></div>
+          <div class="card-shine"></div>
+          <div class="project-header">
+            <div class="project-status-row">
+              <span class="project-stack-label">MERN_STACK</span>
+              <span class="project-status live"><span class="status-dot"></span>DEPLOYED</span>
+            </div>
+            <h3 class="project-title">STAYVIA</h3>
+            <p class="project-subtitle">Property Rental Platform</p>
+            <p class="project-desc">Full-stack MVC architecture with 13 RESTful routes, authentication & authorization,
+              Cloudinary image uploads, and interactive maps using OpenStreetMap.</p>
+            <div class="project-tags">
+              <span class="tag">NODE.JS</span>
+              <span class="tag">EXPRESS.JS</span>
+              <span class="tag">MONGODB</span>
+              <span class="tag">PASSPORT.JS</span>
+              <span class="tag">CLOUDINARY</span>
+              <span class="tag">OPENSTREETMAP</span>
+            </div>
+          </div>
+          <div class="project-features">
+            <div class="feature-col">
+              <span class="feature-item">✦ 13 RESTful routes</span>
+              <span class="feature-item">✦ Auth & Authorization</span>
+              <span class="feature-item">✦ Ownership permissions</span>
+              <span class="feature-item">✦ CRUD for Listings & Reviews</span>
+              <span class="feature-item">✦ Joi validation</span>
+            </div>
+            <div class="feature-col">
+              <span class="feature-item">✦ Cloudinary image upload</span>
+              <span class="feature-item">✦ Interactive maps</span>
+              <span class="feature-item">✦ Login/Signup/Logout</span>
+              <span class="feature-item">✦ MongoDB Atlas deploy</span>
+              <span class="feature-item">✦ MVC Architecture</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <a href="https://stayvia-kishanagarwal.onrender.com/" target="_blank" rel="noopener" class="project-launch-btn magnetic-btn" aria-label="Live Demo StayVia">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              LIVE DEMO
+            </a>
+            <a href="https://github.com/KISHAN1506/StayVia" class="project-launch-btn magnetic-btn" target="_blank"
+              rel="noopener" aria-label="GitHub StayVia">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              GITHUB
+            </a>
+          </div>
+        </div>
+
+        <!-- LearnPath -->
+        <div class="card card-project" id="project-learnpath" data-tilt>
+          <div class="card-glow-border"></div>
+          <div class="card-shine"></div>
+          <div class="project-header">
+            <div class="project-status-row">
+              <span class="project-stack-label">AI_FULLSTACK</span>
+              <span class="project-status live"><span class="status-dot"></span>ACTIVE</span>
+            </div>
+            <h3 class="project-title">LEARNPATH</h3>
+            <p class="project-subtitle">AI Powered DSA Learning Platform</p>
+            <p class="project-desc">AI-powered adaptive learning platform with personalized study roadmaps, diagnostic
+              assessments across 8 DSA topics, and an integrated AI chatbot.</p>
+            <div class="project-tags">
+              <span class="tag">REACT</span>
+              <span class="tag">VITE</span>
+              <span class="tag">FASTAPI</span>
+              <span class="tag">SQLITE</span>
+              <span class="tag">JWT</span>
+              <span class="tag">PYTHON</span>
+            </div>
+          </div>
+          <div class="project-features">
+            <div class="feature-col">
+              <span class="feature-item">✦ AI-powered adaptive learning</span>
+              <span class="feature-item">✦ Personalized study roadmap</span>
+              <span class="feature-item">✦ 8 DSA topic diagnostics</span>
+              <span class="feature-item">✦ REST API architecture</span>
+              <span class="feature-item">✦ JWT Authentication</span>
+            </div>
+            <div class="feature-col">
+              <span class="feature-item">✦ AI Chatbot integration</span>
+              <span class="feature-item">✦ Responsive frontend</span>
+              <span class="feature-item">✦ Two-member team build</span>
+              <span class="feature-item">✦ Top 21 at INNOHACK 2026</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/KISHAN1506" class="project-launch-btn magnetic-btn" target="_blank"
+              rel="noopener" aria-label="GitHub LearnPath">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              GITHUB
+            </a>
+            <a href="#" class="project-launch-btn magnetic-btn" aria-label="Demo LearnPath">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              DEMO
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸▸▸ TECHNICAL SKILLS ▸▸▸ -->
+    <section id="skills-section" class="section-wrapper" data-section-label="SKILLS">
+      <div class="section-header-row">
+        <span class="section-icon">⬡</span>
+        <h2 class="section-heading">TECHNICAL_SKILLS</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="skills-grid">
+        <div class="card card-skill skill-stagger">
+          <div class="card-glow-border"></div>
+          <div class="card-body">
+            <div class="skill-header">
+              <span class="skill-icon">⟨/⟩</span>
+              <h3 class="skill-title">LANGUAGES</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">C</span>
               <span class="tag">C++</span>
               <span class="tag">JAVA</span>
               <span class="tag">PYTHON</span>
               <span class="tag">JAVASCRIPT</span>
+              <span class="tag">SQL</span>
             </div>
           </div>
-          <div class="module-group">
-            <div class="module-group-header">
-              <span class="module-group-title">WEB_ENV</span>
-              <span class="module-status green">● OPTIMIZED</span>
+        </div>
+        <div class="card card-skill skill-stagger">
+          <div class="card-glow-border"></div>
+          <div class="card-body">
+            <div class="skill-header">
+              <span class="skill-icon">◧</span>
+              <h3 class="skill-title">FRONTEND</h3>
             </div>
-            <div class="module-tags">
-              <span class="tag">REACT.JS</span>
+            <div class="skill-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">REACT</span>
+              <span class="tag">BOOTSTRAP</span>
+              <span class="tag">EJS</span>
+            </div>
+          </div>
+        </div>
+        <div class="card card-skill skill-stagger">
+          <div class="card-glow-border"></div>
+          <div class="card-body">
+            <div class="skill-header">
+              <span class="skill-icon">⬢</span>
+              <h3 class="skill-title">BACKEND</h3>
+            </div>
+            <div class="skill-tags">
               <span class="tag">NODE.JS</span>
               <span class="tag">EXPRESS.JS</span>
-              <span class="tag">MONGODB</span>
-            </div>
-          </div>
-          <div class="module-group">
-            <div class="module-group-header">
-              <span class="module-group-title">AI_ML_STACK</span>
-              <span class="module-status amber">● TRAINING</span>
-            </div>
-            <div class="module-tags">
-              <span class="tag">GEMINI</span>
+              <span class="tag">REST APIs</span>
               <span class="tag">FASTAPI</span>
-              <span class="tag">LANGCHAIN</span>
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- LIVE SYSTEM METRICS -->
-      <section id="live-metrics" class="card card-live-metrics">
-        <div class="card-header">
-          <div class="card-header-left">
-            <span class="scanline-bar"></span>
-            <span class="card-header-text">◈ LIVE_SYSTEM_METRICS</span>
-          </div>
-          <span class="card-header-badge live">REAL-TIME</span>
-        </div>
-        <div class="card-glow-border"></div>
-        <div class="card-body metrics-body">
-          <div class="metric-bar-group">
-            <div class="metric-bar-item">
-              <span class="metric-bar-label">CPU_LOAD</span>
-              <div class="metric-bar-track"><div class="metric-bar-fill" id="cpu-bar" style="width:42%"></div></div>
-              <span class="metric-bar-val" id="cpu-val">42%</span>
-            </div>
-            <div class="metric-bar-item">
-              <span class="metric-bar-label">MEM_USAGE</span>
-              <div class="metric-bar-track"><div class="metric-bar-fill" id="mem-bar" style="width:67%"></div></div>
-              <span class="metric-bar-val" id="mem-val">67%</span>
-            </div>
-            <div class="metric-bar-item">
-              <span class="metric-bar-label">GPU_UTIL</span>
-              <div class="metric-bar-track"><div class="metric-bar-fill amber" id="gpu-bar" style="width:85%"></div></div>
-              <span class="metric-bar-val" id="gpu-val">85%</span>
-            </div>
-          </div>
-          <div class="inference-log" id="inference-log">
-            <div class="log-line">[00:00:01] inference.forward() → 120ms</div>
-            <div class="log-line">[00:00:02] model.checkpoint() saved</div>
-            <div class="log-line">[00:00:03] batch_norm.sync ✓</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CHRONOLOGICAL EVENT LOG -->
-      <section id="timeline-section" class="card card-timeline" data-section-label="TIMELINE">
-        <div class="card-header">
-          <div class="card-header-left">
-            <span class="scanline-bar"></span>
-            <span class="card-header-text">CHRONOLOGICAL_EVENT_LOG</span>
-          </div>
-          <button class="refresh-btn magnetic-btn" aria-label="Refresh">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-          </button>
-        </div>
-        <div class="card-glow-border"></div>
-        <div class="card-body timeline-body">
-          <div class="timeline">
-            <div class="timeline-item active">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <span class="timeline-date">JUL 2024 — PRESENT</span>
-                <h3 class="timeline-title">VELLORE INSTITUTE OF TECHNOLOGY</h3>
-                <p class="timeline-desc">B.Tech in Computer Science Engineering. CGPA 9.16.</p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <span class="timeline-date">FEB 2026</span>
-                <h3 class="timeline-title">INNOHACK 2026</h3>
-                <p class="timeline-desc">Top 21 Finalist / 210 teams. AI workflow optimization.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CERTIFICATIONS -->
-      <div class="certs-row">
-        <div class="card card-cert">
+        <div class="card card-skill skill-stagger">
           <div class="card-glow-border"></div>
-          <div class="cert-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-          <div class="cert-info">
-            <span class="cert-label">COURSERA_ML</span>
-            <span class="cert-title">STANFORD_VERIFIED</span>
+          <div class="card-body">
+            <div class="skill-header">
+              <span class="skill-icon">⛁</span>
+              <h3 class="skill-title">DATABASES</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">MONGODB</span>
+              <span class="tag">SQLITE</span>
+            </div>
           </div>
         </div>
-        <div class="card card-cert">
+        <div class="card card-skill skill-stagger">
           <div class="card-glow-border"></div>
-          <div class="cert-icon achievement"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-          <div class="cert-info">
-            <span class="cert-label">ACHIEVEMENT</span>
-            <span class="cert-title">INNOHACK_ELITE</span>
+          <div class="card-body">
+            <div class="skill-header">
+              <span class="skill-icon">◎</span>
+              <h3 class="skill-title">AI / ML</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">TENSORFLOW</span>
+              <span class="tag">NEURAL NETWORKS</span>
+              <span class="tag">DEEP LEARNING</span>
+              <span class="tag">DECISION TREES</span>
+              <span class="tag">RANDOM FOREST</span>
+              <span class="tag">MODEL EVALUATION</span>
+            </div>
+          </div>
+        </div>
+        <div class="card card-skill skill-stagger">
+          <div class="card-glow-border"></div>
+          <div class="card-body">
+            <div class="skill-header">
+              <span class="skill-icon">⚒</span>
+              <h3 class="skill-title">TOOLS</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">GIT</span>
+              <span class="tag">GITHUB</span>
+              <span class="tag">NUMPY</span>
+              <span class="tag">JUPYTER NOTEBOOK</span>
+              <span class="tag">JWT</span>
+            </div>
+          </div>
+        </div>
+        <div class="card card-skill skill-stagger skill-wide">
+          <div class="card-glow-border"></div>
+          <div class="card-body">
+            <div class="skill-header">
+              <span class="skill-icon">⧫</span>
+              <h3 class="skill-title">CORE_SUBJECTS</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">DATA STRUCTURES & ALGORITHMS</span>
+              <span class="tag">OOP</span>
+              <span class="tag">OPERATING SYSTEMS</span>
+              <span class="tag">DBMS</span>
+              <span class="tag">COMPUTER NETWORKS</span>
+              <span class="tag">SDLC</span>
+              <span class="tag">AGILE METHODOLOGIES</span>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
+    <!-- ▸▸▸ ACHIEVEMENTS ▸▸▸ -->
+    <section id="achievements-section" class="section-wrapper" data-section-label="ACHIEVEMENTS">
+      <div class="section-header-row">
+        <span class="section-icon">★</span>
+        <h2 class="section-heading">ACHIEVEMENTS</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="achievements-grid">
+        <div class="card card-achievement">
+          <div class="card-glow-border"></div>
+          <div class="achievement-icon trophy">🏆</div>
+          <div class="achievement-content">
+            <span class="achievement-value" data-count="21">0</span>
+            <span class="achievement-label">Top 21 Finalist (AI/ML Track) at INNOHACK 2026 among 210 teams</span>
+          </div>
+        </div>
+        <div class="card card-achievement">
+          <div class="card-glow-border"></div>
+          <div class="achievement-icon">💻</div>
+          <div class="achievement-content">
+            <span class="achievement-value" data-count="250">0</span>
+            <span class="achievement-suffix">+</span>
+            <span class="achievement-label">LeetCode Problems Solved</span>
+          </div>
+        </div>
+        <div class="card card-achievement">
+          <div class="card-glow-border"></div>
+          <div class="achievement-icon">📊</div>
+          <div class="achievement-content">
+            <span class="achievement-value" data-count="1600">0</span>
+            <span class="achievement-suffix">+</span>
+            <span class="achievement-label">LeetCode Contest Rating</span>
+          </div>
+        </div>
+        <div class="card card-achievement">
+          <div class="card-glow-border"></div>
+          <div class="achievement-icon">🍳</div>
+          <div class="achievement-content">
+            <span class="achievement-value" data-count="1400">0</span>
+            <span class="achievement-suffix">+</span>
+            <span class="achievement-label">CodeChef Contest Rating</span>
+          </div>
+        </div>
+        <div class="card card-achievement">
+          <div class="card-glow-border"></div>
+          <div class="achievement-icon">🚀</div>
+          <div class="achievement-content">
+            <span class="achievement-value" data-count="5">0</span>
+            <span class="achievement-suffix">+</span>
+            <span class="achievement-label">College Hackathons Participated</span>
+          </div>
+        </div>
+        <div class="card card-achievement">
+          <div class="card-glow-border"></div>
+          <div class="achievement-icon">⚡</div>
+          <div class="achievement-content">
+            <span class="achievement-value" data-count="3">0</span>
+            <span class="achievement-suffix">+</span>
+            <span class="achievement-label">Production-Ready Full-Stack Apps Built</span>
+          </div>
+        </div>
+    </section>
+
+    <!-- ▸▸▸ CERTIFICATIONS ▸▸▸ -->
+    <section id="certifications-section" class="section-wrapper" data-section-label="CERTS">
+      <div class="section-header-row">
+        <span class="section-icon">✦</span>
+        <h2 class="section-heading">CERTIFICATIONS</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="certs-grid">
+        <div class="card card-cert-full">
+          <div class="card-glow-border"></div>
+          <div class="card-body cert-body">
+            <div class="cert-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="cert-details">
+              <h3 class="cert-name">Machine Learning Specialization</h3>
+              <p class="cert-issuer">Coursera / Stanford Online</p>
+            </div>
+            <span class="cert-verified-badge">VERIFIED</span>
+          </div>
+        </div>
+        <div class="card card-cert-full">
+          <div class="card-glow-border"></div>
+          <div class="card-body cert-body">
+            <div class="cert-icon-wrap achievement">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <div class="cert-details">
+              <h3 class="cert-name">INNOHACK 2026 Finalist</h3>
+              <p class="cert-issuer">AI/ML Track — Top 21 / 210 Teams</p>
+            </div>
+            <span class="cert-verified-badge achievement">ELITE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸▸▸ LANGUAGES & INTERESTS ▸▸▸ -->
+    <section id="langs-interests-section" class="section-wrapper" data-section-label="MORE">
+      <div class="two-col-section">
+        <!-- Languages -->
+        <div>
+          <div class="section-header-row">
+            <span class="section-icon">🌐</span>
+            <h2 class="section-heading">LANGUAGES</h2>
+            <span class="section-line"></span>
+          </div>
+          <div class="langs-grid">
+            <div class="card card-lang">
+              <div class="card-glow-border"></div>
+              <div class="card-body lang-body">
+                <span class="lang-name">English</span>
+                <span class="lang-level">Professional</span>
+                <div class="stat-bar">
+                  <div class="stat-bar-fill" style="width:90%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card card-lang">
+              <div class="card-glow-border"></div>
+              <div class="card-body lang-body">
+                <span class="lang-name">Hindi</span>
+                <span class="lang-level">Native</span>
+                <div class="stat-bar">
+                  <div class="stat-bar-fill" style="width:100%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card card-lang">
+              <div class="card-glow-border"></div>
+              <div class="card-body lang-body">
+                <span class="lang-name">French</span>
+                <span class="lang-level">Elementary</span>
+                <div class="stat-bar">
+                  <div class="stat-bar-fill" style="width:30%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Interests -->
+        <div>
+          <div class="section-header-row">
+            <span class="section-icon">◐</span>
+            <h2 class="section-heading">INTERESTS</h2>
+            <span class="section-line"></span>
+          </div>
+          <div class="interests-chips">
+            <span class="chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              Open Source
+            </span>
+            <span class="chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <polyline points="17 2 12 7 7 2" />
+              </svg>
+              Internet of Things (IoT)
+            </span>
+            <span class="chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+              Video Editing
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ▸▸▸ CONTACT SECTION ▸▸▸ -->
+    <section id="contact-section" class="section-wrapper" data-section-label="CONTACT">
+      <div class="section-header-row">
+        <span class="section-icon">✉</span>
+        <h2 class="section-heading">CONTACT</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="card card-contact-info">
+          <div class="card-glow-border"></div>
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="scanline-bar"></span>
+              <span class="card-header-text">CONTACT_INFO</span>
+            </div>
+          </div>
+          <div class="card-body contact-info-body">
+            <div class="contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <div>
+                <span class="contact-item-label">NAME</span>
+                <span class="contact-item-value">Kishan Agarwal</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <div>
+                <span class="contact-item-label">EMAIL</span>
+                <a href="mailto:ag.kishan02@gmail.com" class="contact-item-value">ag.kishan02@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <span class="contact-item-label">LOCATION</span>
+                <span class="contact-item-value">Vellore, Tamil Nadu, India</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              <div>
+                <span class="contact-item-label">GITHUB</span>
+                <a href="https://github.com/KISHAN1506" target="_blank" rel="noopener"
+                  class="contact-item-value">github.com/KISHAN1506</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <div>
+                <span class="contact-item-label">LINKEDIN</span>
+                <a href="https://www.linkedin.com/in/kishan-agarwal15/" target="_blank" rel="noopener"
+                  class="contact-item-value">linkedin.com/in/kishan-agarwal15</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Contact Form -->
+        <div class="card card-contact-form">
+          <div class="card-glow-border"></div>
+          <div class="card-header">
+            <div class="card-header-left">
+              <span class="scanline-bar"></span>
+              <span class="card-header-text">SEND_MESSAGE()</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="contact-form" class="contact-form" autocomplete="off">
+              <div class="form-group">
+                <label for="form-name" class="form-label">NAME</label>
+                <input type="text" id="form-name" class="form-input" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="form-email" class="form-label">EMAIL</label>
+                <input type="email" id="form-email" class="form-input" placeholder="your@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="form-subject" class="form-label">SUBJECT</label>
+                <input type="text" id="form-subject" class="form-input" placeholder="Subject">
+              </div>
+              <div class="form-group">
+                <label for="form-message" class="form-label">MESSAGE</label>
+                <textarea id="form-message" class="form-input form-textarea" placeholder="Your message..." rows="5"
+                  required></textarea>
+              </div>
+              <button type="submit" class="form-submit magnetic-btn" id="form-submit-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                TRANSMIT MESSAGE
+              </button>
+              <div class="form-success" id="form-success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                <span>Message transmitted successfully!</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ═══════════════════ FOOTER ═══════════════════ -->
   <footer id="footer" class="footer">
-    <div class="footer-left">
-      <span class="footer-status"><span class="status-dot"></span>CORE_NOMINAL</span>
-      <span class="footer-copy">© 2024 KISHAN AGARWAL</span>
-    </div>
-    <div class="footer-center">
-      <span class="footer-hint">Press <kbd>⌘K</kbd> for commands</span>
-    </div>
-    <div class="footer-right">
-      <a href="https://github.com/KISHAN1506" class="footer-link magnetic-btn" target="_blank" rel="noopener">GITHUB</a>
-      <a href="https://www.linkedin.com/in/kishan-agarwal15/" class="footer-link magnetic-btn" target="_blank" rel="noopener">LINKEDIN</a>
-      <a href="#" class="footer-link magnetic-btn">RESUME</a>
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">KISHAN<span class="nav-name-dot">.</span>DEV</span>
+          <span class="footer-tagline">Full Stack Developer & ML Enthusiast</span>
+        </div>
+        <div class="footer-links-group">
+          <span class="footer-links-title">QUICK_LINKS</span>
+          <a href="#about-section" class="footer-link">About</a>
+          <a href="#projects-section" class="footer-link">Projects</a>
+          <a href="#skills-section" class="footer-link">Skills</a>
+          <a href="#contact-section" class="footer-link">Contact</a>
+          <a href="https://drive.google.com/file/d/1oMLDU-IND8wNVXu1FHixdqTGRqMQGctW/view?usp=sharing" target="_blank" rel="noopener"
+            class="footer-link">Resume</a>
+        </div>
+        <div class="footer-links-group">
+          <span class="footer-links-title">SOCIAL</span>
+          <a href="https://github.com/KISHAN1506" class="footer-link" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/kishan-agarwal15/" class="footer-link" target="_blank"
+            rel="noopener">LinkedIn</a>
+          <a href="mailto:ag.kishan02@gmail.com" class="footer-link">Email</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-status"><span class="status-dot"></span>CORE_NOMINAL</span>
+        <span class="footer-copy">© 2024 Kishan Agarwal. All rights reserved.</span>
+        <span class="footer-designed">Designed & Developed by <span class="text-accent">Kishan Agarwal</span></span>
+      </div>
     </div>
   </footer>
 
   <!-- ═══════════════════ MOBILE BOTTOM NAV ═══════════════════ -->
   <nav id="mobile-bottom-nav" class="mobile-bottom-nav">
-    <button class="mobile-bottom-btn active" data-section="hero-section">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <button class="mobile-bottom-btn active" data-section="hero-section" aria-label="Profile">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
       <span>PROFILE</span>
     </button>
-    <button class="mobile-bottom-btn" data-section="projects-section">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-      <span>MISSIONS</span>
+    <button class="mobile-bottom-btn" data-section="projects-section" aria-label="Projects">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
+      </svg>
+      <span>PROJECTS</span>
     </button>
-    <button class="mobile-bottom-btn" data-section="modules-section">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span>CORES</span>
+    <button class="mobile-bottom-btn" data-section="skills-section" aria-label="Skills">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+      <span>SKILLS</span>
     </button>
-    <button class="mobile-bottom-btn" data-section="timeline-section">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
-      <span>LOGS</span>
+    <button class="mobile-bottom-btn" data-section="contact-section" aria-label="Contact">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
+      </svg>
+      <span>CONTACT</span>
     </button>
   </nav>
 
   <div class="mobile-footer-status">
     <div class="mobile-footer-left"><span class="status-dot"></span><span>SYS: NOMINAL</span></div>
     <div class="mobile-footer-icons">
-      <a href="https://github.com/KISHAN1506" target="_blank" rel="noopener" aria-label="GitHub"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
-      <a href="https://www.linkedin.com/in/kishan-agarwal15/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-      <a href="mailto:ag.kishan02@gmail.com" aria-label="Email"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      <a href="https://github.com/KISHAN1506" target="_blank" rel="noopener" aria-label="GitHub"><svg width="14"
+          height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+        </svg></a>
+      <a href="https://www.linkedin.com/in/kishan-agarwal15/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg
+          width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+          <rect x="2" y="9" width="4" height="12" />
+          <circle cx="4" cy="4" r="2" />
+        </svg></a>
+      <a href="mailto:ag.kishan02@gmail.com" aria-label="Email"><svg width="14" height="14" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg></a>
     </div>
   </div>
 
+  <!-- ═══════════════════ BACK TO TOP ═══════════════════ -->
+  <button id="back-to-top" class="back-to-top magnetic-btn" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
   <script src="index.js"></script>
 </body>
+
 </html>

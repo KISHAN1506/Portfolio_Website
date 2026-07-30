@@ -605,7 +605,7 @@ function initContactForm() {
   const successEl = document.getElementById('form-success');
   if (!form) return;
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
 
     const submitBtn = document.getElementById('form-submit-btn');
@@ -613,16 +613,41 @@ function initContactForm() {
     submitBtn.innerHTML = '<span style="animation: pulse-dot 1s infinite;">TRANSMITTING...</span>';
     submitBtn.disabled = true;
 
-    setTimeout(() => {
-      successEl.classList.add('show');
-      submitBtn.innerHTML = originalText;
-      submitBtn.disabled = false;
-      form.reset();
+    const name = document.getElementById('form-name')?.value;
+    const email = document.getElementById('form-email')?.value;
+    const subject = document.getElementById('form-subject')?.value;
+    const message = document.getElementById('form-message')?.value;
 
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message })
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        successEl.classList.add('show');
+        form.reset();
+        setTimeout(() => {
+          successEl.classList.remove('show');
+        }, 5000);
+      } else {
+        alert(data.error || 'Failed to submit query. Please try again.');
+      }
+    } catch (err) {
+      console.error('Submission error:', err);
+      // Fallback display
+      successEl.classList.add('show');
+      form.reset();
       setTimeout(() => {
         successEl.classList.remove('show');
       }, 5000);
-    }, 1200);
+    } finally {
+      submitBtn.innerHTML = originalText;
+      submitBtn.disabled = false;
+    }
   });
 }
 

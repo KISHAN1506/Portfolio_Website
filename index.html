@@ -148,33 +148,101 @@
 
   <!-- ═══════════════════ TOP NAV BAR ═══════════════════ -->
   <nav id="top-nav" class="top-nav">
+    <div class="nav-top-shine"></div>
+
     <div class="nav-left">
-      <a href="#hero-section" class="nav-name">KISHAN<span class="nav-name-dot">.</span>DEV</a>
-      <span class="nav-status"><span class="status-dot"></span>OPERATIONAL</span>
+      <a href="#hero-section" class="nav-brand">
+        <div class="nav-brand-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+        </div>
+        <span class="nav-name">KISHAN<span class="nav-name-dot">.</span>DEV</span>
+      </a>
+      <div class="nav-status-pill" title="System Status: Operational">
+        <span class="status-dot-pulse">
+          <span class="status-dot"></span>
+          <span class="status-radar"></span>
+        </span>
+        <span class="status-text">OPERATIONAL</span>
+      </div>
     </div>
+
     <div class="nav-center">
-      <span class="nav-section-label" id="nav-section-label">PROFILE</span>
+      <div class="nav-links-pill">
+        <a href="#hero-section" class="top-nav-link active" data-nav-section="hero-section">
+          <span class="link-indicator"></span>
+          <span>PROFILE</span>
+        </a>
+        <a href="#about-section" class="top-nav-link" data-nav-section="about-section">
+          <span>ABOUT</span>
+        </a>
+        <a href="#education-section" class="top-nav-link" data-nav-section="education-section">
+          <span>EDU</span>
+        </a>
+        <a href="#experience-section" class="top-nav-link" data-nav-section="experience-section">
+          <span>EXPERIENCE</span>
+        </a>
+        <a href="#projects-section" class="top-nav-link" data-nav-section="projects-section">
+          <span>PROJECTS</span>
+        </a>
+        <a href="#skills-section" class="top-nav-link" data-nav-section="skills-section">
+          <span>SKILLS</span>
+        </a>
+        <a href="#contact-section" class="top-nav-link" data-nav-section="contact-section">
+          <span>CONTACT</span>
+        </a>
+      </div>
     </div>
+
     <div class="nav-right">
-      <span class="nav-clock" id="nav-clock">00:00:00 IST</span>
-      <button class="cmd-trigger" id="cmd-trigger" aria-label="Command palette">
-        <kbd>⌘K</kbd>
+      <div class="nav-clock-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span class="nav-clock" id="nav-clock">00:00:00 IST</span>
+      </div>
+
+      <button class="cmd-trigger" id="cmd-trigger" aria-label="Command palette" title="Search or execute commands (⌘K)">
+        <svg class="cmd-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <span class="cmd-text">CMD</span>
+        <kbd class="cmd-kbd">⌘K</kbd>
       </button>
-      <span class="nav-build">v2.0.0</span>
+
+      <span class="nav-build-tag">v2.0.0</span>
     </div>
   </nav>
 
   <!-- ═══════════════════ MOBILE TOP NAV ═══════════════════ -->
   <nav id="mobile-top-nav" class="mobile-top-nav">
-    <a href="#hero-section" class="mobile-nav-name">KISHAN<span class="nav-name-dot">.</span>DEV</a>
+    <div class="nav-top-shine"></div>
+    <a href="#hero-section" class="mobile-nav-brand">
+      <div class="nav-brand-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      </div>
+      <span class="mobile-nav-name">KISHAN<span class="nav-name-dot">.</span>DEV</span>
+    </a>
     <div class="mobile-nav-icons">
-      <button class="mobile-icon-btn" id="mobile-cmd-trigger" aria-label="Commands">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="nav-status-pill compact">
+        <span class="status-dot-pulse">
+          <span class="status-dot"></span>
+          <span class="status-radar"></span>
+        </span>
+      </div>
+      <button class="mobile-icon-btn" id="mobile-cmd-trigger" aria-label="Commands" title="Command Palette">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
       </button>
-
     </div>
   </nav>
 

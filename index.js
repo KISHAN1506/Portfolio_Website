@@ -54,6 +54,7 @@ function startApp() {
   initCursorTrail();
   initCardTilt();
   initScrollAnimations();
+  initNavScrollEffect();
   initTypingEffect();
   initLiveClock();
   initCommandPalette();
@@ -258,19 +259,49 @@ function initScrollAnimations() {
     sections.forEach(el => el.classList.add('visible'));
   }, 2000);
 
-  // Update nav section label on scroll
+  // Update nav section links & label on scroll
   const labelEl = document.getElementById('nav-section-label');
+  const navLinks = document.querySelectorAll('.top-nav-link');
   const sectionElements = document.querySelectorAll('[data-section-label]');
-  if (labelEl && sectionElements.length) {
+  if (sectionElements.length) {
     const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          labelEl.textContent = entry.target.dataset.sectionLabel;
+          if (labelEl) labelEl.textContent = entry.target.dataset.sectionLabel;
+          const sectionId = entry.target.id;
+          navLinks.forEach(link => {
+            if (link.getAttribute('data-nav-section') === sectionId) {
+              link.classList.add('active');
+              if (!link.querySelector('.link-indicator')) {
+                const ind = document.createElement('span');
+                ind.className = 'link-indicator';
+                link.insertBefore(ind, link.firstChild);
+              }
+            } else {
+              link.classList.remove('active');
+              const ind = link.querySelector('.link-indicator');
+              if (ind) ind.remove();
+            }
+          });
         }
       });
     }, { threshold: 0.3 });
     sectionElements.forEach(el => sectionObserver.observe(el));
   }
+}
+
+function initNavScrollEffect() {
+  const topNav = document.getElementById('top-nav');
+  if (!topNav) return;
+  const onScroll = () => {
+    if (window.scrollY > 20) {
+      topNav.classList.add('scrolled');
+    } else {
+      topNav.classList.remove('scrolled');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
 /* ═══════════════════════════════════════════════════════════
